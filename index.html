@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Commission Report Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Commission Report Calculator</h1>
+    </header>
+
+    <main>
+    <div id="output"></div>
+    </main>
+
+    <script>
+        // Prompt user for name
+        let username = prompt("Please enter your name:");
+        // Initialize all variables
+        let subtotal = 0;
+        let input;
+        let commissionRate = 0;
+        let totalEarnings = 0;
+        let commission = 0;
+        let subtotalDollars = "";
+        let commissionDollars = "";
+        let totalEarningsDollars = "";
+        let commissionRatePercent = "";
+
+        // Do while posttest loop with sentinel value "Done"
+        do {
+            input = prompt("Enter a transaction amount or type 'Done':");
+            if (input === "Done") {
+                break;
+            } else {
+                let amount = parseFloat(input);
+                subtotal += amount;
+                }
+            } while (input !== "Done");
+
+        // Determine commission rate
+        if (subtotal <= 0) {
+            commissionRate = 0;
+        } else if (subtotal <= 499.99) {
+            commissionRate = 0.05;
+        } else if (subtotal <= 999.99) {
+            commissionRate = 0.10;
+        } else {
+            commissionRate = 0.15;
+        }
+
+        // Find commission earned
+        commission = subtotal * commissionRate;
+
+        // Find total earnings
+        totalEarnings = subtotal + commission;
+
+        // Convert all the amounts for display using toLocaleString and conver commission rate to percent
+        subtotalDollars = subtotal.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+        commissionDollars = commission.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+        totalEarningsDollars = totalEarnings.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+        commissionRatePercent = (commissionRate * 100).toFixed(2) + "%";
+
+        // Display to HTML
+        document.getElementById("output").innerHTML =
+            `<span class="bold">Hello ${username}, Here is your Weekly Commission Report.</span><br><br>
+            Your sales total is <span class="highlight">${subtotalDollars}</span>, so your commission rate is <span class="percent">${commissionRatePercent}</span><br>
+            Your total commission is <span class="highlight">${commissionDollars}</span>.<br>
+            Your total earnings are <span class="highlight">${totalEarningsDollars}</span>`;
+            
+    </script>
+
+</body>
+</html>
